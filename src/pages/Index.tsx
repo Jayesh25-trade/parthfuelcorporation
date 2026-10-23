@@ -248,14 +248,6 @@ ${name}`;
                 <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform">→</span>
                 <span>Explore Our Products</span>
               </a>
-
-              <a 
-                href="/parthfuelcorporation.pdf" 
-                download 
-                className="text-[#ECE5D8]/70 hover:text-[#ECE5D8] text-xs font-semibold uppercase tracking-wider flex items-center gap-2 py-2"
-              >
-                <FileText size={15} className="text-[#D87033]" /> Download Profile PDF
-              </a>
             </div>
           </div>
         </div>
