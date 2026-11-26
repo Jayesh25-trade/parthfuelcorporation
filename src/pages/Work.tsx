@@ -1,203 +1,103 @@
 import Layout from "@/components/Layout";
-import ProjectCard from "@/components/ProjectCard";
-import ImageWithCaption from "@/components/ImageWithCaption";
+import { Link } from "react-router-dom";
+import { Factory, Layers, Flame, Shirt, FlaskConical, Droplets, CheckCircle2, ArrowRight } from "lucide-react";
 
-const projects = [
+const caseStudies = [
   {
-    id: "seasonal-italian-cuisine",
-    title: "Seasonal Italian Cuisine",
-    category: "Restaurant Editorial",
-    description: "A celebration of authentic Italian flavors, captured through the lens of natural light and earthy textures. Shot for Osteria del Tempo in Milan.",
-    image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&q=85",
-    images: [
-      {
-        src: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&q=85",
-        caption: "Handmade tagliatelle, wild mushrooms",
-        subcaption: "Natural window light",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=1200&q=85",
-        caption: "Fresh burrata, heirloom tomatoes",
-        subcaption: "Soft afternoon glow",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1498579150354-977475b7ea0b?w=1200&q=85",
-        caption: "Risotto alla Milanese",
-        subcaption: "Warm golden tones",
-      },
-    ],
+    title: "High-Pressure Textile Boilers in Western Maharashtra",
+    category: "Textile & Dyeing Industry",
+    fuel: "Double-Screened Indonesian Coal (8-25mm) · Mumbai Hub",
+    impact: "18% reduction in unburnt fly ash and steady 10.5 bar steam pressure.",
+    image: "/media/coal-screened-8-25mm.jpg",
+    desc: "Supplying 250 MT monthly double-screened nut coal directly from our Mumbai terminal to industrial fabric processing units in Ichalkaranji, Solapur, and Surat."
   },
   {
-    id: "artisan-bakery-series",
-    title: "Artisan Bakery Series",
-    category: "Branding Campaign",
-    description: "Capturing the soul of slow-fermented bread and handcrafted pastries. A visual story of flour, time, and human imperfection for Forno Antico.",
-    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=85",
-    images: [
-      {
-        src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=85",
-        caption: "Sourdough, 72-hour fermentation",
-        subcaption: "Rustic morning light",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=1200&q=85",
-        caption: "French croissants, laminated dough",
-        subcaption: "Golden butter tones",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=85",
-        caption: "Pain de campagne, hand-scored",
-        subcaption: "Earthy textures",
-      },
-    ],
+    title: "Eco-Friendly Biomass Briquette Transition",
+    category: "Food Processing & Dairy Industry",
+    fuel: "90mm Seasoned Corn & Soya Briquettes · Khamgaon & Jalgaon",
+    impact: "Achieved Net-Zero renewable heating targets with zero boiler grid clinkering.",
+    image: "/media/briquette-quality-cut.jpg",
+    desc: "Supplying high-density biomass briquettes manufactured at our Khamgaon and Jalgaon plants to food and dairy boilers across Vidarbha and Khandesh."
   },
   {
-    id: "fine-dining-experience",
-    title: "Fine Dining Experience",
-    category: "Chef Tasting Menu",
-    description: "Documenting the artistry of a 12-course tasting menu. Minimalist compositions that honor the chef's vision at Ristorante Stellare.",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85",
-    images: [
-      {
-        src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85",
-        caption: "Amuse-bouche, edible flowers",
-        subcaption: "Controlled studio light",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=85",
-        caption: "Wagyu beef, bone marrow glaze",
-        subcaption: "Dramatic contrast",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=85",
-        caption: "Deconstructed tiramisu",
-        subcaption: "Minimalist presentation",
-      },
-    ],
-  },
+    title: "Continuous Kiln Combustion for Cement & Lime Works",
+    category: "Cement & Heavy Industry",
+    fuel: "Imported Indonesian Coal (0-50mm ROM & 20-50mm) · Mumbai Hub",
+    impact: "High volatile matter (40%) enabled instant ignition and uniform kiln temperatures.",
+    image: "/media/coal-godown-stock.jpg",
+    desc: "Coordinated heavy multi-trailer deliveries directly from our Mumbai port terminal to cement and lime plants under tamper-evident numbered locks."
+  }
 ];
 
 const Work = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="section-breathing pb-16">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          <h1 className="heading-display mb-6">Work</h1>
-          <p className="text-lg text-muted-foreground max-w-xl">
-            Selected projects from editorial collaborations, brand campaigns, 
-            and fine dining experiences.
-          </p>
+      <section className="pt-32 pb-16 bg-[#141618] text-[#ECE5D8] border-b border-[#2E3338]">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl space-y-4">
+            <span className="text-xs font-bold tracking-[0.25em] text-[#D87033] uppercase">INDUSTRIAL PORTFOLIO</span>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold text-[#ECE5D8] leading-tight">
+              Fueling India's<br />
+              <span className="text-[#D87033] italic">Heavy Industries</span>
+            </h1>
+            <p className="text-sm md:text-base text-[#ECE5D8]/80 leading-relaxed font-sans max-w-2xl">
+              Discover how our calibrated Indonesian coal and high-density biomass briquettes deliver continuous thermal efficiency across India's premier industrial sectors.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Projects Grid - Asymmetric */}
-      <section className="pb-32">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-y-32">
-            {/* Project 1 - Featured */}
-            <div className="md:col-span-12">
-              <ProjectCard
-                title={projects[0].title}
-                category={projects[0].category}
-                description={projects[0].description}
-                image={projects[0].image}
-                size="featured"
-                floatDelay={0}
-              />
-            </div>
+      {/* Case Studies Grid */}
+      <section className="py-24 bg-[#ECE5D8] text-[#1F2226]">
+        <div className="container mx-auto px-6 lg:px-12 space-y-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {caseStudies.map((study, idx) => (
+              <div key={idx} className="bg-[#F7F2E9] rounded-2xl overflow-hidden border border-[#DDD5C4] shadow-lg flex flex-col justify-between">
+                <div>
+                  <div className="h-60 overflow-hidden relative">
+                    <img src={study.image} alt={study.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    <div className="absolute top-4 left-4 bg-[#141618] text-[#ECE5D8] px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider">
+                      {study.category}
+                    </div>
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <h3 className="font-serif font-bold text-xl text-[#1F2226] leading-tight">{study.title}</h3>
+                    <p className="text-xs text-[#6E747B] font-sans leading-relaxed">{study.desc}</p>
+                    <div className="pt-2 space-y-1.5 border-t border-[#DDD5C4]/70">
+                      <div className="text-xs font-semibold text-[#D87033]">Fuel Supplied:</div>
+                      <div className="text-xs text-[#1F2226] font-medium">{study.fuel}</div>
+                    </div>
+                  </div>
+                </div>
 
-            {/* Project 1 - Additional Images */}
-            <div className="md:col-span-5">
-              <ImageWithCaption
-                src={projects[0].images[1].src}
-                alt={projects[0].images[1].caption || ""}
-                caption={projects[0].images[1].caption}
-                subcaption={projects[0].images[1].subcaption}
-                aspectRatio="portrait"
-                floatDelay={1}
-              />
-            </div>
-            <div className="md:col-span-5 md:col-start-8 md:pt-24">
-              <ImageWithCaption
-                src={projects[0].images[2].src}
-                alt={projects[0].images[2].caption || ""}
-                caption={projects[0].images[2].caption}
-                subcaption={projects[0].images[2].subcaption}
-                aspectRatio="landscape"
-                floatDelay={2}
-              />
-            </div>
-
-            {/* Divider */}
-            <div className="md:col-span-12 py-8" />
-
-            {/* Project 2 */}
-            <div className="md:col-span-6">
-              <ProjectCard
-                title={projects[1].title}
-                category={projects[1].category}
-                description={projects[1].description}
-                image={projects[1].image}
-                size="large"
-                floatDelay={3}
-              />
-            </div>
-            <div className="md:col-span-5 md:col-start-8 md:mt-32">
-              <ImageWithCaption
-                src={projects[1].images[1].src}
-                alt={projects[1].images[1].caption || ""}
-                caption={projects[1].images[1].caption}
-                subcaption={projects[1].images[1].subcaption}
-                aspectRatio="landscape"
-                floatDelay={4}
-              />
-              <div className="mt-12">
-                <ImageWithCaption
-                  src={projects[1].images[2].src}
-                  alt={projects[1].images[2].caption || ""}
-                  caption={projects[1].images[2].caption}
-                  subcaption={projects[1].images[2].subcaption}
-                  aspectRatio="square"
-                  floatDelay={5}
-                />
+                <div className="p-6 pt-0">
+                  <div className="p-3 bg-white rounded-xl border border-[#DDD5C4] text-[11px] text-[#1F2226] font-medium flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                    <span>{study.impact}</span>
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
+          </div>
 
-            {/* Divider */}
-            <div className="md:col-span-12 py-8" />
-
-            {/* Project 3 */}
-            <div className="md:col-span-10 md:col-start-2">
-              <ProjectCard
-                title={projects[2].title}
-                category={projects[2].category}
-                description={projects[2].description}
-                image={projects[2].image}
-                size="featured"
-                floatDelay={0}
-              />
+          {/* Plant Media Banner */}
+          <div className="bg-[#141618] text-[#ECE5D8] rounded-2xl p-8 md:p-12 border border-[#2E3338] shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="space-y-3 max-w-xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#D87033]">Live Verified Operations</span>
+              <h3 className="font-serif font-bold text-2xl md:text-3xl text-[#ECE5D8]">
+                Inspect Our 16 On-Site Plant & Yard Media
+              </h3>
+              <p className="text-xs text-[#ECE5D8]/70 leading-relaxed font-sans">
+                Watch real video reels of our screening decks, heavy loaders, briquetting extrusion machinery, and bulk covered godown storage.
+              </p>
             </div>
-            <div className="md:col-span-4 md:col-start-2">
-              <ImageWithCaption
-                src={projects[2].images[1].src}
-                alt={projects[2].images[1].caption || ""}
-                caption={projects[2].images[1].caption}
-                subcaption={projects[2].images[1].subcaption}
-                aspectRatio="portrait"
-                floatDelay={1}
-              />
-            </div>
-            <div className="md:col-span-4 md:col-start-7">
-              <ImageWithCaption
-                src={projects[2].images[2].src}
-                alt={projects[2].images[2].caption || ""}
-                caption={projects[2].images[2].caption}
-                subcaption={projects[2].images[2].subcaption}
-                aspectRatio="portrait"
-                floatDelay={2}
-              />
-            </div>
+            <Link 
+              to="/#operations"
+              className="bg-[#D87033] text-white px-8 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-[#C25F24] transition-all shadow-xl whitespace-nowrap"
+            >
+              View Plant & Yard →
+            </Link>
           </div>
         </div>
       </section>

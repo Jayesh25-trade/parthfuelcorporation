@@ -10,7 +10,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#141618] text-[#ECE5D8] border-t border-[#2E3338]">
+    <footer className="bg-[#141618] text-[#ECE5D8] border-t border-[#2E3338] pb-16 md:pb-0">
       <div className="container mx-auto px-6 lg:px-12 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand */}
@@ -40,13 +40,14 @@ const Footer = () => {
             <h4 className="font-serif text-sm font-bold tracking-wider uppercase text-[#ECE5D8]">Quick Links</h4>
             <nav className="flex flex-col gap-2.5 text-xs text-[#ECE5D8]/70">
               {[
-                { href: "#about", label: "Home" },
                 { href: "#about", label: "About Us" },
                 { href: "#products", label: "Products" },
-                { href: "#services", label: "Services" },
+                { href: "#operations", label: "Live Plant & Yard" },
                 { href: "#presence", label: "Our Presence" },
+                { href: "#services", label: "Our Process" },
+                { href: "#why-us", label: "Why Choose Us" },
                 { href: "#careers", label: "Careers" },
-                { href: "#contact", label: "Contact" },
+                { href: "#contact", label: "Contact Us" },
               ].map((link) => (
                 <button
                   key={link.label}
@@ -70,7 +71,7 @@ const Footer = () => {
                 <span>✉️</span> info@parthfuelcorporation.in / parthfuelcorporation23@gmail.com
               </a>
               <p className="flex items-start gap-2 leading-relaxed">
-                <span>📍</span> Shegaon & Khamgaon, Maharashtra, India
+                <span>📍</span> Coal: Mumbai Terminal | Briquettes: Khamgaon & Jalgaon, MH
               </p>
             </div>
           </div>

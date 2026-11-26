@@ -1,231 +1,154 @@
 import { useState } from "react";
 import Layout from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
-import { z } from "zod";
-
-const contactSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
-  subject: z.string().trim().min(1, "Subject is required").max(200, "Subject must be less than 200 characters"),
-  message: z.string().trim().min(1, "Message is required").max(2000, "Message must be less than 2000 characters"),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { toast } from "sonner";
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error when user starts typing
-    if (errors[name as keyof ContactFormData]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setErrors({});
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const phone = formData.get("phone") as string;
+    const requirement = formData.get("message") as string;
 
-    // Validate form
-    const result = contactSchema.safeParse(formData);
-    if (!result.success) {
-      const fieldErrors: Partial<Record<keyof ContactFormData, string>> = {};
-      result.error.errors.forEach((err) => {
-        if (err.path[0]) {
-          fieldErrors[err.path[0] as keyof ContactFormData] = err.message;
-        }
+    const emailSubject = `Contact Inquiry from ${name} - Parth Fuel Corporation`;
+    const emailBody = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nRequirement: ${requirement}`;
+
+    setSubmitting(true);
+    toast.loading("Sending message...", { id: "contact-page" });
+
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer re_FMquLAi5_6w1TpczRh4tZjqdhKMzvZayk"
+        },
+        mode: "cors",
+        body: JSON.stringify({
+          from: "onboarding@resend.dev",
+          to: "parthfuelcorporation23@gmail.com",
+          subject: emailSubject,
+          html: `<p><strong>Name:</strong> ${name}</p>
+                 <p><strong>Email:</strong> ${email}</p>
+                 <p><strong>Phone:</strong> ${phone}</p>
+                 <p><strong>Requirement:</strong> ${requirement}</p>`,
+          reply_to: email
+        })
       });
-      setErrors(fieldErrors);
-      return;
+
+      if (res.ok) {
+        toast.success("Thank you! Your inquiry has been sent to our supply desk.", { id: "contact-page" });
+        e.currentTarget.reset();
+      } else {
+        throw new Error("API rejection");
+      }
+    } catch {
+      window.location.href = `mailto:parthfuelcorporation23@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      toast.success("Opening mail app to complete submission...", { id: "contact-page" });
+    } finally {
+      setSubmitting(false);
     }
-
-    setIsSubmitting(true);
-
-    // Simulate form submission (replace with actual backend integration)
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    toast({
-      title: "Message sent",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
-
-    setFormData({ name: "", email: "", subject: "", message: "" });
-    setIsSubmitting(false);
   };
 
   return (
     <Layout>
-      {/* Header */}
-      <section className="section-breathing pb-16">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
-            {/* Form */}
-            <div className="md:col-span-7">
-              <h1 className="heading-display mb-6">Contact</h1>
-              <p className="text-lg text-muted-foreground mb-12 max-w-lg">
-                Have a project in mind? I'd love to hear about it. 
-                Fill out the form below and I'll get back to you within 48 hours.
-              </p>
-
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="micro-caption">
-                      Name
-                    </Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className="bg-transparent border-border focus:border-foreground transition-colors"
-                    />
-                    {errors.name && (
-                      <p className="text-sm text-destructive">{errors.name}</p>
-                    )}
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="micro-caption">
-                      Email
-                    </Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="your@email.com"
-                      className="bg-transparent border-border focus:border-foreground transition-colors"
-                    />
-                    {errors.email && (
-                      <p className="text-sm text-destructive">{errors.email}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="subject" className="micro-caption">
-                    Subject
-                  </Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="What's this about?"
-                    className="bg-transparent border-border focus:border-foreground transition-colors"
-                  />
-                  {errors.subject && (
-                    <p className="text-sm text-destructive">{errors.subject}</p>
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="message" className="micro-caption">
-                    Message
-                  </Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell me about your project..."
-                    rows={6}
-                    className="bg-transparent border-border focus:border-foreground transition-colors resize-none"
-                  />
-                  {errors.message && (
-                    <p className="text-sm text-destructive">{errors.message}</p>
-                  )}
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full md:w-auto px-12 py-6 h-auto bg-foreground text-background text-sm tracking-wider uppercase hover:opacity-80 transition-opacity disabled:opacity-50"
-                >
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </div>
-
-            {/* Contact Info */}
-            <div className="md:col-span-4 md:col-start-9 space-y-12 md:pt-32">
-              <div>
-                <h3 className="micro-caption mb-4">Email</h3>
-                <a 
-                  href="mailto:hello@sofiamartini.com" 
-                  className="text-lg editorial-link"
-                >
-                  hello@sofiamartini.com
-                </a>
-              </div>
-
-              <div>
-                <h3 className="micro-caption mb-4">Location</h3>
-                <p className="text-lg">Milan, Italy</p>
-                <p className="text-muted-foreground mt-2">Available for travel worldwide</p>
-              </div>
-
-              <div>
-                <h3 className="micro-caption mb-4">Social</h3>
-                <div className="space-y-2">
-                  <a 
-                    href="https://instagram.com" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="block text-lg editorial-link w-fit"
-                  >
-                    Instagram
-                  </a>
-                  <a 
-                    href="https://pinterest.com" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="block text-lg editorial-link w-fit"
-                  >
-                    Pinterest
-                  </a>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="micro-caption mb-4">Response Time</h3>
-                <p className="text-muted-foreground">
-                  I typically respond within 48 hours. 
-                  For urgent inquiries, please mention it in your message.
-                </p>
-              </div>
-            </div>
+      <section className="pt-32 pb-16 bg-[#141618] text-[#ECE5D8] border-b border-[#2E3338]">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl space-y-4">
+            <span className="text-xs font-bold tracking-[0.25em] text-[#D87033] uppercase">GET IN TOUCH</span>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold text-[#ECE5D8]">
+              Contact Parth Fuel<br />
+              <span className="text-[#D87033] italic">Corporation</span>
+            </h1>
+            <p className="text-sm md:text-base text-[#ECE5D8]/80 leading-relaxed font-sans max-w-2xl">
+              Connect with our fuel logistics team for instant pricing, test certificates, and bulk delivery schedules.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Image Section */}
-      <section className="pb-32">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          <div className="aspect-[21/9] overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1920&q=85"
-              alt="Behind the scenes"
-              className="w-full h-full object-cover"
-            />
+      <section className="py-20 bg-[#ECE5D8] text-[#1F2226]">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
+            {/* Contact Details */}
+            <div className="lg:col-span-5 space-y-8">
+              <div className="space-y-3">
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#1F2226]">
+                  Central Supply Desk
+                </h2>
+                <p className="text-xs text-[#6E747B] font-sans leading-relaxed">
+                  Our representatives are available Monday through Saturday from 9:00 AM to 8:00 PM IST to assist with orders and deliveries.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-start gap-4 p-4 bg-[#F7F2E9] rounded-xl border border-[#DDD5C4]">
+                  <Phone className="text-[#D87033] shrink-0 mt-1" size={20} />
+                  <div>
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#1F2226]">Direct Hotline</h4>
+                    <a href="tel:+919881125511" className="text-sm font-semibold text-[#D87033] hover:underline">
+                      +91 9881125511
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-4 bg-[#F7F2E9] rounded-xl border border-[#DDD5C4]">
+                  <Mail className="text-[#D87033] shrink-0 mt-1" size={20} />
+                  <div>
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#1F2226]">Official Emails</h4>
+                    <p className="text-xs text-[#6E747B] leading-relaxed break-all">
+                      info@parthfuelcorporation.in<br />
+                      parthfuelcorporation23@gmail.com
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-4 bg-[#F7F2E9] rounded-xl border border-[#DDD5C4]">
+                  <MapPin className="text-[#D87033] shrink-0 mt-1" size={20} />
+                  <div>
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#1F2226]">Hub & Plant Location</h4>
+                    <p className="text-xs text-[#6E747B] leading-relaxed">
+                      Shegaon & Khamgaon, Buldhana District, Maharashtra, 444303, India
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Form */}
+            <div className="lg:col-span-7 bg-[#141618] text-[#ECE5D8] p-8 md:p-10 rounded-2xl border border-[#2E3338] shadow-2xl">
+              <h3 className="font-serif font-bold text-2xl text-[#ECE5D8] mb-2">Send an Instant Message</h3>
+              <p className="text-xs text-[#ECE5D8]/60 mb-6">Receive a custom quote or lab analysis document.</p>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#ECE5D8]/80 mb-1">Your Full Name</label>
+                  <input type="text" name="name" required className="w-full bg-[#1D2024] border border-[#2E3338] rounded-lg px-4 py-2.5 text-xs text-[#ECE5D8] focus:border-[#D87033] focus:outline-none" placeholder="e.g. Anand Joshi" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#ECE5D8]/80 mb-1">Email Address</label>
+                    <input type="email" name="email" required className="w-full bg-[#1D2024] border border-[#2E3338] rounded-lg px-4 py-2.5 text-xs text-[#ECE5D8] focus:border-[#D87033] focus:outline-none" placeholder="name@company.com" />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#ECE5D8]/80 mb-1">Phone Number</label>
+                    <input type="tel" name="phone" required className="w-full bg-[#1D2024] border border-[#2E3338] rounded-lg px-4 py-2.5 text-xs text-[#ECE5D8] focus:border-[#D87033] focus:outline-none" placeholder="+91 9876543210" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#ECE5D8]/80 mb-1">Message / Fuel Requirement</label>
+                  <textarea name="message" rows={4} required className="w-full bg-[#1D2024] border border-[#2E3338] rounded-lg px-4 py-2.5 text-xs text-[#ECE5D8] focus:border-[#D87033] focus:outline-none" placeholder="Specify grade, monthly metric tonnes, and location..."></textarea>
+                </div>
+                <button type="submit" disabled={submitting} className="w-full bg-[#D87033] text-white py-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider hover:bg-[#C25F24] transition-colors shadow-lg">
+                  {submitting ? "Sending..." : "Submit Inquiry"}
+                </button>
+              </form>
+            </div>
           </div>
-          <p className="micro-caption mt-4">Behind the scenes — On set in Milan</p>
         </div>
       </section>
     </Layout>
